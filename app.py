@@ -1,5 +1,5 @@
 
-import io, time, cv2, numpy as np
+import io, os, time, cv2, numpy as np
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
@@ -12,8 +12,11 @@ MODEL_METRICS = {
     'Value': [0.510, 0.285, 0.650, 0.510, 75],
 }
 
+# Resolve model path relative to this file so it works on Colab AND Streamlit Cloud
+MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'best_model.pt')
+
 @st.cache_resource
-def load(): return YOLO('/content/best_model.pt')
+def load(): return YOLO(MODEL_PATH)
 model = load()
 
 with st.sidebar:
